@@ -1,0 +1,100 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Holographic Animations */
+@keyframes gridPulse {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.6; }
+}
+
+@keyframes panelGlow {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.8; }
+}
+
+@keyframes scanLine {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(100vh); }
+}
+
+@keyframes particleFloat {
+  0% {
+    transform: translateY(100vh) translateX(0);
+    opacity: 0;
+  }
+  10% { opacity: 0.7; }
+  90% { opacity: 0.7; }
+  100% {
+    transform: translateY(-10vh) translateX(100px);
+    opacity: 0;
+  }
+}
+
+@keyframes dataScroll {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-20px); }
+}
+
+@keyframes hologramRotate {
+  0% { transform: rotateY(0deg); }
+  100% { transform: rotateY(360deg); }
+}
+
+/* Holographic Panel Clip Paths */
+.holo-panel-top-left {
+  clip-path: polygon(0 20%, 80% 0, 100% 80%, 20% 100%);
+}
+
+.holo-panel-top-right {
+  clip-path: polygon(20% 0, 100% 20%, 80% 100%, 0 80%);
+}
+
+.holo-panel-left {
+  clip-path: polygon(0 0, 90% 10%, 100% 90%, 10% 100%);
+}
+
+.holo-panel-right {
+  clip-path: polygon(10% 0, 100% 10%, 90% 100%, 0 90%);
+}
+
+.holo-panel-bottom {
+  clip-path: polygon(10% 0, 90% 0, 100% 100%, 0 100%);
+}
+
+.holo-button {
+  clip-path: polygon(10% 0, 100% 0, 90% 100%, 0 100%);
+}
+
+/* Animation Classes */
+.animate-grid-pulse {
+  animation: gridPulse 4s ease-in-out infinite;
+}
+
+.animate-panel-glow {
+  animation: panelGlow 3s ease-in-out infinite;
+}
+
+.animate-scan-line {
+  animation: scanLine 2s linear infinite;
+}
+
+.animate-particle-float {
+  animation: particleFloat 8s linear infinite;
+}
+
+.animate-data-scroll {
+  animation: dataScroll 5s linear infinite;
+}
+
+.animate-hologram-rotate {
+  animation: hologramRotate 20s linear infinite;
+}
+
+/* WebGL Loading Animation */
+@keyframes loadingProgress {
+  0% { width: 0%; }
+  100% { width: 100%; }
+}
